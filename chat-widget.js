@@ -1,7 +1,7 @@
 /*
  * chat-widget.js — 강진청자 국보 AI 안내 도우미 '국보 안내' 위젯
  * 사용: <script src="/chat-widget.js" defer></script>   (영문 페이지: data-lang="en")
- * - 우하단 런처: 비색 원판 금 매병 엠블럼(/img/gk_chat.png). 패널은 사이트 다크 뮤지엄 팔레트.
+ * - 우하단 런처: 寶 인장(/img/gk_seal.png). 패널은 사이트 다크 뮤지엄 팔레트.
  * - 클릭 → 채팅 패널. /api/chat 에 POST { message, history(최근 8개) }.
  * - 외부 CSS 없음. 모든 스타일은 이 파일 안에 있음.
  */
@@ -13,7 +13,7 @@
   var script = document.currentScript;
   var LANG = (script && script.getAttribute('data-lang')) === 'en' ? 'en' : 'ko';
   var API = (script && script.getAttribute('data-api')) || '/api/chat';
-  var EMBLEM = '/img/gk_chat.png?v=20';
+  var EMBLEM = '/img/gk_seal.png?v=21';
   var HISTORY_MAX = 8;
 
   // ── 문구 (언어별) ──
@@ -49,8 +49,8 @@
     + '#cw-root{--cw-bg:#15191C;--cw-bg2:#0F1214;--cw-line:#262C30;--cw-ink:#F1EFE8;--cw-muted:#9BA19E;--cw-jade:#8DB3A8;--cw-jade-deep:#4F7F73;--cw-gold:#C9AE7F;--cw-gold2:#E3CFA3;--cw-user:#243D38;'
     + 'position:fixed;right:20px;bottom:20px;z-index:2147483000;font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.55;color:var(--cw-ink)}'
     + '#cw-root *{box-sizing:border-box}'
-    + '#cw-launch{position:relative;width:76px;height:76px;border:0;background:transparent;padding:0;cursor:pointer;display:block;border-radius:50%;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}'+'#cw-launch img{display:block;width:76px;height:76px;border-radius:50%;transition:transform .6s cubic-bezier(.2,.6,.2,1)}'+'#cw-launch:hover img{transform:scale(1.05) rotate(-3deg)}'+'#cw-launch::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(201,174,127,.45);animation:cw-ring 3.2s ease-out infinite}'+'@keyframes cw-ring{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}'
-    + '#cw-launch:focus-visible{outline:2px solid var(--cw-gold);outline-offset:4px;border-radius:50%}'
+    + '#cw-launch{position:relative;width:66px;height:66px;border:0;background:transparent;padding:0;cursor:pointer;display:block;border-radius:15px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}'+'#cw-launch img{display:block;width:66px;height:66px;border-radius:15px;transition:transform .6s cubic-bezier(.2,.6,.2,1)}'+'#cw-launch:hover img{transform:scale(1.05) rotate(-3deg)}'+'#cw-launch::before{content:"";position:absolute;inset:-6px;border-radius:20px;border:1px solid rgba(201,174,127,.45);animation:cw-ring 3.2s ease-out infinite}'+'@keyframes cw-ring{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}'
+    + '#cw-launch:focus-visible{outline:2px solid var(--cw-gold);outline-offset:4px;border-radius:15px}'
     +     + '#cw-fallback{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#1f3a35,#0f1214 70%);border:1px solid var(--cw-gold);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.2em;color:var(--cw-gold2)}'
     + '@keyframes cw-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}'
     + '#cw-bubble{position:absolute;right:88px;bottom:22px;max-width:250px;background:#15191C;color:var(--cw-ink);border:1px solid rgba(201,174,127,.45);padding:10px 14px;border-radius:2px;font-size:12.5px;font-family:"Noto Serif KR",serif;letter-spacing:.02em;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none;white-space:normal;line-height:1.5}'
@@ -59,7 +59,7 @@
     + '#cw-panel{position:absolute;right:0;bottom:92px;width:380px;max-width:calc(100vw - 40px);height:560px;max-height:calc(100vh - 130px);background:var(--cw-bg);border:1px solid rgba(201,174,127,.4);border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity .22s,transform .22s}'
     + '#cw-panel.open{opacity:1;transform:none;pointer-events:auto}'
     + '#cw-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--cw-bg2);border-bottom:1px solid var(--cw-line)}'
-    + '#cw-head .cw-av{width:36px;height:36px;border-radius:50%;background:url("'+EMBLEM+'") center/cover;border:1px solid rgba(201,174,127,.35);flex:none}'
+    + '#cw-head .cw-av{width:36px;height:36px;border-radius:8px;background:url("'+EMBLEM+'") center/cover;border:1px solid rgba(201,174,127,.35);flex:none}'
     + '#cw-head .cw-t{flex:1;min-width:0}'
     + '#cw-head .cw-n{font-family:"Noto Serif KR",serif;font-weight:500;font-size:15px;letter-spacing:.06em;color:var(--cw-gold2)}'
     + '#cw-head .cw-s{font-size:11px;color:var(--cw-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
