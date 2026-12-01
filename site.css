@@ -35,7 +35,7 @@ nav.top::after { content:''; position:absolute; left:0; right:0; bottom:0; heigh
 nav.top .in { max-width:1320px; margin:0 auto; display:flex; align-items:center; gap:14px; padding:14px var(--gutter); }
 nav.top .brandlink { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink);
   font-family:var(--disp); font-weight:400; font-size:19px; letter-spacing:.1em; margin-right:auto; white-space:nowrap; }
-nav.top .brandlink img { height:36px; width:36px; border-radius:8px; box-shadow:0 0 0 1px rgba(201,174,127,.28); }
+nav.top .brandlink img { height:38px; width:38px; border-radius:50%; box-shadow:0 0 0 1px rgba(201,174,127,.28); }
 nav.top .brandlink small { font-family:var(--roman); font-weight:500; font-size:12px; letter-spacing:.24em; color:var(--gold); margin-left:2px; }
 nav.top .links { display:flex; gap:2px; align-items:center; }
 nav.top a.nl { position:relative; white-space:nowrap; font-family:var(--sans); font-size:12.5px; letter-spacing:.14em; color:var(--muted);
@@ -397,7 +397,7 @@ table.gloss td { border-top:1px solid var(--line); padding:10px 16px; }
 footer { position:relative; margin-top:140px; background:#090C0E; color:#8D978C; }
 footer::before { content:''; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg,transparent,var(--gold) 50%,transparent); opacity:.5; }
 footer .in { max-width:var(--wrap); margin:0 auto; padding:70px var(--gutter) 44px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; }
-footer .fbrand img { height:72px; width:72px; border-radius:12px; box-shadow:0 0 0 1px rgba(201,174,127,.28); }
+footer .fbrand img { width:168px; height:auto; border-radius:6px; box-shadow:0 0 0 1px rgba(201,174,127,.28); }
 footer .fb { font-family:var(--disp); font-size:18px; font-weight:400; letter-spacing:.1em; color:var(--ink); margin:18px 0 6px; }
 footer p { margin:4px 0; font-family:var(--sans); font-size:12.5px; letter-spacing:.02em; line-height:1.8; }
 footer h5 { font-family:var(--roman); font-size:13px; letter-spacing:.3em; color:var(--gold); margin:6px 0 16px; font-weight:500; text-transform:uppercase; }
