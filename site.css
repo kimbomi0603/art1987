@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   강진청자 국보 · art1987.kr — 공통 스타일 (v19 · 다크 뮤지엄 고도화 · 송명체)
+   강진청자 국보 · art1987.kr — 공통 스타일 (v21 · 다크 뮤지엄 · 왕실 품격 · 송명체)
    모든 페이지가 이 파일 하나를 공유합니다. 색·글꼴은 :root 에서만 바꾸세요.
    생성 이미지(img/g_*)는 분위기용, 작품·제품 사진은 실물 사진 그대로.
    ───────────────────────────────────────────────────────────── */
@@ -493,3 +493,49 @@ p { text-wrap:pretty; }
 .lb { background:rgba(6,8,9,.985); }
 html.lb-on #cw-root { display:none; }
 .lb figcaption { font-family:var(--disp); font-size:17px; letter-spacing:.06em; }
+
+/* ── v21 왕실 품격 — 디자인 모음(금박 붓글씨 · 운학 매병 메달 · 운학문 띠) 반영 ── */
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+/* 히어로: 운학 매병 메달을 뒤에 깔고, 금박 붓글씨 국보를 가운데 */
+.heromedal { position:absolute; left:50%; top:50%; width:min(112vh,1040px); aspect-ratio:1; transform:translate(-50%,-50%); z-index:-1; pointer-events:none;
+  background:url(img/gk_medal_line.png) center/contain no-repeat; opacity:.15; animation:medalin 2.8s var(--ease) both; }
+@keyframes medalin { from { opacity:0; transform:translate(-50%,-50%) scale(1.07); } }
+h1.mainname.mark { margin:20px 0 0; letter-spacing:0; line-height:1; }
+h1.mainname.mark img { display:block; width:min(60vw,350px); height:auto; margin:0 auto; filter:drop-shadow(0 8px 30px rgba(0,0,0,.6)); }
+h1.mainname.mark .kr { display:block; font-family:var(--disp); font-size:clamp(16px,1.9vw,22px); letter-spacing:.62em; margin:20px -.62em 0 0; color:var(--ink); }
+h1.mainname.mark .kr i { font-style:normal; color:var(--gold-2); }
+header.hero .tag { margin-top:18px; }
+.heroinner { padding-top:118px; padding-bottom:112px; }
+header.hero .cta { margin-top:30px; }
+.herovitrine { outline:1px solid rgba(201,174,127,.1); outline-offset:-7px; }
+/* 운학문 띠 */
+.numstrip { border-top:0; }
+.numstrip::after { content:''; position:absolute; left:0; right:0; top:0; height:18px; background:url(img/gk_band.png) center/auto 100% repeat-x; opacity:.42; }
+.numstrip .in { padding-top:18px; }
+/* 구역 머리: 금 마름모 장식 */
+.sechead::after, .pagehead::after { width:132px; height:11px; margin:30px auto 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 11'%3E%3Cpath d='M0 5.5h54M78 5.5h54' stroke='%23C9AE7F' stroke-opacity='.55'/%3E%3Cpath d='M66 .8l4.7 4.7L66 10.2l-4.7-4.7z' fill='%23C9AE7F'/%3E%3Cpath d='M58 5.5l2.4-2.4M58 5.5l2.4 2.4M74 5.5l-2.4-2.4M74 5.5l-2.4 2.4' stroke='%23C9AE7F' stroke-opacity='.7' fill='none'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* 서브페이지 머리: 메달을 흐리게 */
+.pagehead { position:relative; isolation:isolate; }
+.pagehead::before { content:''; position:absolute; left:50%; top:-10px; width:min(88vw,520px); aspect-ratio:1; transform:translateX(-50%); z-index:-1; pointer-events:none;
+  background:url(img/gk_medal_line.png) center/contain no-repeat; opacity:.075;
+  -webkit-mask-image:linear-gradient(#000 35%,transparent 88%); mask-image:linear-gradient(#000 35%,transparent 88%); }
+/* 맺음 띠 (홈): 메달 배경 + 금박 워드마크 + 표어 */
+.royal { position:relative; isolation:isolate; overflow:hidden; margin:130px 0 0; padding:104px var(--gutter) 100px; text-align:center;
+  border-top:1px solid var(--gold-faint); border-bottom:1px solid var(--gold-faint); background:radial-gradient(ellipse at center,#141a1c 0%,#0b0e10 72%); }
+.royal .rmedal { position:absolute; left:50%; top:50%; width:min(150vw,860px); aspect-ratio:1; transform:translate(-50%,-50%); z-index:-1;
+  background:url(img/gk_medal_line.png) center/contain no-repeat; opacity:.12; }
+.royal img { display:block; width:min(58vw,330px); height:auto; margin:0 auto; }
+.royal p { font-family:var(--disp); font-size:clamp(17px,2.3vw,24px); letter-spacing:.14em; line-height:2; color:var(--ink); margin:34px auto 0; max-width:30em; text-wrap:balance; }
+.royal p b { font-weight:400; color:var(--gold-2); }
+.royal .cta { margin-top:38px; }
+.royal + footer { margin-top:0; }
+/* 푸터: 운학문 띠 + 메달 */
+footer { overflow:hidden; }
+footer::before { height:20px; background:url(img/gk_band.png) center/auto 100% repeat-x; opacity:.4; }
+footer::after { content:''; position:absolute; right:-150px; bottom:-170px; width:560px; aspect-ratio:1; pointer-events:none;
+  background:url(img/gk_medal_line.png) center/contain no-repeat; opacity:.06; }
+footer .in { position:relative; z-index:1; padding-top:88px; }
+footer .copy .in { padding-top:18px; }
+@media (max-width:640px) { .heromedal { width:150vw; opacity:.12; } .royal { padding:76px var(--gutter) 72px; margin-top:96px; } footer::after { width:380px; right:-130px; bottom:-120px; } }
+@media (prefers-reduced-motion:reduce) { .heromedal { animation:none; } }
