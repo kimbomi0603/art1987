@@ -26,7 +26,7 @@
       placeholder: '메시지를 입력하세요',
       send: '보내기', open: '국보 안내에게 물어보기', close: '닫기',
       typing: '답을 준비하고 있습니다…',
-      errNet: '연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요. 급하시면 고객센터 010-3637-7583(일요일 휴무)으로 연락 주세요.',
+      errNet: '연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요. 급하시면 고객센터 061-432-7583(일요일 휴무)으로 연락 주세요.',
       errRate: '질문이 너무 빨라요. 잠시 후 다시 보내주세요.',
       note: 'AI 답변은 참고용이며, 정확한 가격·재고는 스마트스토어와 고객센터에서 확인해 주세요.',
     },
@@ -38,7 +38,7 @@
       placeholder: 'Type a message',
       send: 'Send', open: 'Ask the GUKBO guide', close: 'Close',
       typing: 'Preparing an answer…',
-      errNet: 'Connection problem. Please try again shortly, or call +82 10-3637-7583 (closed Sundays).',
+      errNet: 'Connection problem. Please try again shortly, or call +82 61-432-7583 (closed Sundays).',
       errRate: 'Too many messages. Please wait a moment.',
       note: 'AI answers are for reference. Confirm prices and stock via the official store or by phone.',
     },
@@ -142,7 +142,7 @@
       return '<a href="' + href + '" target="_blank" rel="noopener">' + u + '</a>';
     });
     esc = esc.replace(/(^|[\s(（])(\/(?:index|works|tableware|products|craft|plaque|gift|buy|guide|en)\.html)/g, '$1<a href="$2">$2</a>');
-    esc = esc.replace(/(010-\d{4}-\d{4})/g, '<a href="tel:$1">$1</a>');
+    esc = esc.replace(/(0\d{1,2}-\d{3,4}-\d{4})/g, '<a href="tel:$1">$1</a>');
     return esc;
   }
 

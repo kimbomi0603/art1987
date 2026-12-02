@@ -14,7 +14,7 @@
   }
 
   /* 스크롤 리빌 */
-  var els = document.querySelectorAll('.sechead, .chapter, .quote, .selgrid a, .giftband, .pitem, .award, .series, .wcard, .step, .protocard, .store, .notice .box, .galmuseum figure, .feat, .moon, .bpsec, .contactcard, .plaquesec');
+  var els = document.querySelectorAll('.lx-tile, .lx-wgrid a, .lx-two figure, .lx-split-tx, .lx-gift-tx, .lx-visit-tx, .lx-quote, .lx-feat, .lx-prods figure, .lx-steps > div, .lx-mean > div, .lx-ask, .sechead, .chapter, .quote, .selgrid a, .giftband, .pitem, .award, .series, .wcard, .step, .protocard, .store, .notice .box, .galmuseum figure, .feat, .moon, .bpsec, .contactcard, .plaquesec');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     els.forEach(function (e) { e.classList.add('rv'); var p = e.parentElement, k = p ? Array.prototype.indexOf.call(p.children, e) : 0; e.style.setProperty('--i', Math.min(k % 4, 3)); });
     var io = new IntersectionObserver(function (en) {
